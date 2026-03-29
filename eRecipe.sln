@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eRecipe.DataAccess", "eReci
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eRecipe.Shared", "eRecipe.Shared\eRecipe.Shared.csproj", "{F622B619-4FD6-4E05-A9B2-5AAB292FEDCF}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "eRecipe.BatchWorker", "eRecipe.BatchWorker\eRecipe.BatchWorker.csproj", "{1E2640F8-3808-44EA-9A58-E39E0A8C9375}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -83,6 +85,18 @@ Global
 		{F622B619-4FD6-4E05-A9B2-5AAB292FEDCF}.Release|x64.Build.0 = Release|Any CPU
 		{F622B619-4FD6-4E05-A9B2-5AAB292FEDCF}.Release|x86.ActiveCfg = Release|Any CPU
 		{F622B619-4FD6-4E05-A9B2-5AAB292FEDCF}.Release|x86.Build.0 = Release|Any CPU
+		{1E2640F8-3808-44EA-9A58-E39E0A8C9375}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1E2640F8-3808-44EA-9A58-E39E0A8C9375}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1E2640F8-3808-44EA-9A58-E39E0A8C9375}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{1E2640F8-3808-44EA-9A58-E39E0A8C9375}.Debug|x64.Build.0 = Debug|Any CPU
+		{1E2640F8-3808-44EA-9A58-E39E0A8C9375}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{1E2640F8-3808-44EA-9A58-E39E0A8C9375}.Debug|x86.Build.0 = Debug|Any CPU
+		{1E2640F8-3808-44EA-9A58-E39E0A8C9375}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1E2640F8-3808-44EA-9A58-E39E0A8C9375}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1E2640F8-3808-44EA-9A58-E39E0A8C9375}.Release|x64.ActiveCfg = Release|Any CPU
+		{1E2640F8-3808-44EA-9A58-E39E0A8C9375}.Release|x64.Build.0 = Release|Any CPU
+		{1E2640F8-3808-44EA-9A58-E39E0A8C9375}.Release|x86.ActiveCfg = Release|Any CPU
+		{1E2640F8-3808-44EA-9A58-E39E0A8C9375}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
