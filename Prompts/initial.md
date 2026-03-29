@@ -1,0 +1,1 @@
+Follow the guidelines in the file ./SCAFFOLD.md to scaffold this project
