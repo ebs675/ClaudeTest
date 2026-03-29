@@ -1,6 +1,7 @@
 using eRecipe.Client.Pages;
 using eRecipe.Core.Extensions;
 using eRecipe.DataAccess.Extensions;
+using eRecipe.Scraper.Extensions;
 using eRecipe.Server.Components;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,6 +15,7 @@ builder.Services.AddControllers();
 
 builder.Services.AddDataAccess(builder.Configuration);
 builder.Services.AddCore();
+builder.Services.AddRecipeScraper();
 
 var app = builder.Build();
 

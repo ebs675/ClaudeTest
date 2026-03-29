@@ -21,6 +21,7 @@
     <ProjectReference Include="..\eRecipe.Core\eRecipe.Core.csproj" />
     <ProjectReference Include="..\eRecipe.DataAccess\eRecipe.DataAccess.csproj" />
     <ProjectReference Include="..\eRecipe.Shared\eRecipe.Shared.csproj" />
+    <ProjectReference Include="..\eRecipe.Scraper\eRecipe.Scraper.csproj" />
   </ItemGroup>
 
 </Project>

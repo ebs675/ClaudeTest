@@ -9,5 +9,6 @@ builder.Services.AddScoped(sp => new HttpClient
 });
 
 builder.Services.AddScoped<WeatherForecastService>();
+builder.Services.AddScoped<RecipeScraperService>();
 
 await builder.Build().RunAsync();

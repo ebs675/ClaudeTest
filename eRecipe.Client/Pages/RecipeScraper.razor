@@ -1,0 +1,158 @@
+@page "/recipe-scraper"
+@rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false))
+@using eRecipe.Shared.Models
+@inject RecipeScraperService ScraperService
+
+<PageTitle>Recipe Scraper</PageTitle>
+
+<div class="container py-4" style="max-width: 800px;">
+    <h1 class="mb-1">Recipe Scraper</h1>
+    <p class="text-muted mb-4">Paste a recipe URL below to extract the recipe details.</p>
+
+    <div class="input-group mb-4">
+        <input class="form-control form-control-lg"
+               type="url"
+               placeholder="https://www.example.com/some-recipe"
+               @bind="url"
+               @bind:event="oninput"
+               @onkeydown="OnKeyDown"
+               disabled="@isLoading" />
+        <button class="btn btn-primary px-4"
+                @onclick="ScrapeRecipe"
+                disabled="@(isLoading || string.IsNullOrWhiteSpace(url))">
+            @if (isLoading)
+            {
+                <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                <span>Scraping...</span>
+            }
+            else
+            {
+                <span>Scrape</span>
+            }
+        </button>
+    </div>
+
+    @if (notFound)
+    {
+        <div class="alert alert-warning">
+            No recipe found at that URL. Make sure the page contains a schema.org Recipe.
+        </div>
+    }
+
+    @if (recipe is not null)
+    {
+        <div class="card shadow-sm">
+            @if (recipe.Images.Count > 0)
+            {
+                <img src="@recipe.Images[0]" class="card-img-top" alt="@recipe.Name"
+                     style="max-height: 360px; object-fit: cover;" />
+            }
+
+            <div class="card-body">
+                <h2 class="card-title mb-1">@recipe.Name</h2>
+
+                @if (!string.IsNullOrEmpty(recipe.Author))
+                {
+                    <p class="text-muted mb-2">By @recipe.Author</p>
+                }
+
+                @if (!string.IsNullOrEmpty(recipe.Description))
+                {
+                    <p class="mb-3">@recipe.Description</p>
+                }
+
+                <!-- Time / Yield / Cuisine row -->
+                @{
+                    var meta = new List<(string Label, string? Value)>
+                    {
+                        ("Prep", recipe.PrepTime),
+                        ("Cook", recipe.CookTime),
+                        ("Total", recipe.TotalTime),
+                        ("Yield", recipe.Yield),
+                        ("Cuisine", recipe.Cuisine),
+                        ("Category", recipe.Category),
+                    };
+                    var visibleMeta = meta.Where(m => !string.IsNullOrEmpty(m.Value)).ToList();
+                }
+
+                @if (visibleMeta.Count > 0)
+                {
+                    <div class="d-flex flex-wrap gap-3 mb-4 p-3 bg-light rounded">
+                        @foreach (var (label, value) in visibleMeta)
+                        {
+                            <div class="text-center">
+                                <div class="small text-muted text-uppercase fw-semibold">@label</div>
+                                <div class="fw-bold">@value</div>
+                            </div>
+                        }
+                    </div>
+                }
+
+                <div class="row g-4">
+                    <!-- Ingredients -->
+                    @if (recipe.Ingredients.Count > 0)
+                    {
+                        <div class="col-md-5">
+                            <h5 class="border-bottom pb-2">Ingredients</h5>
+                            <ul class="list-unstyled">
+                                @foreach (var ingredient in recipe.Ingredients)
+                                {
+                                    <li class="py-1 border-bottom border-light">
+                                        <span class="me-2">•</span>@ingredient
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    }
+
+                    <!-- Instructions -->
+                    @if (recipe.Instructions.Count > 0)
+                    {
+                        <div class="col-md-7">
+                            <h5 class="border-bottom pb-2">Instructions</h5>
+                            <ol class="ps-3">
+                                @foreach (var step in recipe.Instructions)
+                                {
+                                    <li class="mb-3">@step</li>
+                                }
+                            </ol>
+                        </div>
+                    }
+                </div>
+
+                <div class="mt-3 pt-3 border-top">
+                    <a href="@recipe.SourceUrl" target="_blank" rel="noopener" class="small text-muted">
+                        View original recipe ↗
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    private string url = string.Empty;
+    private bool isLoading;
+    private bool notFound;
+    private ScrapedRecipe? recipe;
+
+    private async Task ScrapeRecipe()
+    {
+        if (string.IsNullOrWhiteSpace(url)) return;
+
+        isLoading = true;
+        notFound = false;
+        recipe = null;
+
+        recipe = await ScraperService.ScrapeAsync(url);
+        notFound = recipe is null;
+
+        isLoading = false;
+    }
+
+    private async Task OnKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter")
+            await ScrapeRecipe();
+    }
+}

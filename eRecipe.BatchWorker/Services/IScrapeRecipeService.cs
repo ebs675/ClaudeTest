@@ -1,4 +1,4 @@
-using eRecipe.Scraper.Models;
+using eRecipe.Shared.Models;
 
 namespace eRecipe.BatchWorker.Services;
 

@@ -1,0 +1,2 @@
+## Instructions
+Add a client side page named RecipeScraper. This will have a simple form that will take a recipe URl as an input. It will then make a server api call that will utilize the scraper class library to scrape te url. The page will then display the results in a visually appealing way.

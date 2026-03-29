@@ -1,4 +1,4 @@
-using eRecipe.Scraper.Models;
+using eRecipe.Shared.Models;
 using HtmlAgilityPack;
 using Microsoft.Extensions.Logging;
 using System.Text.Json;

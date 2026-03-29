@@ -1,4 +1,4 @@
-namespace eRecipe.Scraper.Models;
+namespace eRecipe.Shared.Models;
 
 public class ScrapedRecipe
 {
