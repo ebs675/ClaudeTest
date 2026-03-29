@@ -1,5 +1,6 @@
 using eRecipe.BatchWorker.Commands;
 using eRecipe.BatchWorker.Services;
+using eRecipe.Scraper.Extensions;
 
 namespace eRecipe.BatchWorker.Extensions;
 
@@ -7,11 +8,17 @@ public static class BatchWorkerServiceExtensions
 {
     public static IServiceCollection AddBatchWorkerServices(this IServiceCollection services)
     {
-        // Register services
-        services.AddSingleton<ISampleService, SampleService>();
+        // Infrastructure
+        services.AddHttpClient();
+        services.AddRecipeScraper();
 
-        // Register commands — add new ICommand implementations here
+        // Services
+        services.AddSingleton<ISampleService, SampleService>();
+        services.AddSingleton<IScrapeRecipeService, ScrapeRecipeService>();
+
+        // Commands — add new ICommand implementations here
         services.AddSingleton<ICommand, SampleCommand>();
+        services.AddSingleton<ICommand, ScrapeRecipeCommand>();
 
         return services;
     }
